@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R1K LUCKY STORE - Robux Send & Boost TikTok</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script src="https://cloudflare.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand" onclick="switchView('home')">
+            <div class="r1k-badge-logo">
+                <span>R1K</span>
+                <small>STORE</small>
+            </div>
+            <div class="brand-info">
+                <h1>R1K LUCKY STORE</h1>
+                <p>• គុណភាព • សុវត្ថិភាព • តម្លៃសមរម្យ</p>
+            </div>
+        </div>
+        <a href="https://t.meួស្តី%20Admin!%20ខ្ញុំមានបញ្ហាត្រូវការជំនួយ" target="_blank" class="tg-btn">💬 ទាក់ទង Admin</a>
+    </header>
+
+    <div class="container">
+        <div class="banner">
+            <div class="banner-text">
+                <h2>សេវាកម្មដាក់<span>ROBUX & TIKTOK</span></h2>
+                <div class="banner-badges">
+                    <span class="badge">✔ តម្លៃសមរម្យ</span>
+                    <span class="badge">✔ សុវត្ថិភាព 100%</span>
+                    <span class="badge">✔ លឿនរហ័ស</span>
+                </div>
+            </div>
+            <div class="banner-anime">
+                <img src="anime.png" alt="Gamer Anime" onerror="this.style.display='none'">
+            </div>
+        </div>
+
+        <div id="view-home" class="view-section active">
+            <div class="section-box">
+                <div class="section-header">
+                    <div class="section-title">ជ្រើសរើសសេវាកម្មពិសេសៗ</div>
+                </div>
+                <div class="service-grid">
+                    <div class="service-card" onclick="switchView('robux')">
+                        <div class="service-icon-box icon-roblox"><div class="rbx-shape-lg"></div></div>
+                        <div class="service-name">ROBUX SEND - ខ្មែរ</div>
+                        <button class="topup-pill">Topup</button>
+                    </div>
+                    <div class="service-card" onclick="switchView('tiktok')">
+                        <div class="service-icon-box icon-tiktok"><span style="font-size: 38px;">🎵</span></div>
+                        <div class="service-name">BOOST TIKTOK 🇰🇭</div>
+                        <button class="topup-pill">Topup</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-robux" class="view-section">
+            <div class="section-box">
+                <div class="section-header">
+                    <div class="section-title">១. ឆែកគណនី Roblox</div>
+                    <button class="back-btn" onclick="switchView('home')">⬅ ត្រឡប់ក្រោយ</button>
+                </div>
+                <div class="input-group">
+                    <label>វាយបញ្ចូល Username រួចចុច "ឆែកអាខោន"៖</label>
+                    <div class="search-row">
+                        <input type="text" id="username" class="input-field" placeholder="ឧទាហរណ៍៖ Player123" oninput="resetCheck()">
+                        <button id="checkBtn" class="check-btn" onclick="checkRobloxUser()">ឆែកអាខោន</button>
+                    </div>
+                    <div id="errorMsg" class="error-msg">⚠️ រកមិនឃើញឈ្មោះគណនីនេះទេ!</div>
+                    
+                    <div id="profileCard" class="profile-card">
+                        <img id="avatarImg" src="" alt="Avatar">
+                        <div class="profile-info">
+                            <h4 id="displayNameText">Display Name</h4>
+                            <p id="usernameIdText">@username • ID: 000000</p>
+                            <span class="verified-tag">✓ បានផ្ទៀងផ្ទាត់អាខោនត្រឹមត្រូវ</span>
+                        </div>
+                    </div>
+
+                    <div class="warning-box">
+                        <div class="warning-title">⚠️ ចំណាំសំខាន់មុនពេលទិញ៖</div>
+                        <div class="warning-text">
+                            • សេវាកម្ម <b>Robux Send</b> ដាក់បានតែអាខោនធម្មតា (16+ / Checked) ប៉ុណ្ណោះ។<br>
+                            • <b>អាខោនជាប់ Select, Kid ឬ Unchecked មិនអាចដាក់ Robux Send បានទេ!</b>
+                        </div>
+                        <label class="confirm-label">
+                            <input type="checkbox" id="confirmNotSelect">
+                            <span>ខ្ញុំសូមបញ្ជាក់ថា គណនីរបស់ខ្ញុំ <b>មិនជាប់ Select / Kid</b> ទេ ហើយអាចដាក់ Robux Send បាន។</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title" style="margin-bottom:12px;">២. ជ្រើសរើសកញ្ចប់ ROBUX SEND</div>
+                <div class="grid-packages" id="robuxPackageList"></div>
+            </div>
+
+            <div class="checkout-box">
+                <div class="summary">
+                    <span>កញ្ចប់បានរើស៖ <strong id="rbxSelectedName">មិនទាន់រើស</strong></span>
+                    <span class="total-price" id="rbxSelectedPrice">$0.00</span>
+                </div>
+                <button class="order-btn" onclick="openRobuxPayment()">🛒 ទិញឥឡូវនេះ (Topup)</button>
+            </div>
+        </div>
+
+        <div id="view-tiktok" class="view-section">
+            <div class="section-box">
+                <div class="section-header">
+                    <div class="section-title">១. បញ្ចូល Link វីដេអូ TikTok 🇰🇭</div>
+                    <button class="back-btn" onclick="switchView('home')">⬅ ត្រឡប់ក្រោយ</button>
+                </div>
+                <div class="input-group">
+                    <label>បិទភ្ជាប់ (Paste) Link វីដេអូ TikTok របស់អ្នក៖</label>
+                    <input type="text" id="tiktokLink" class="input-field" placeholder="https://tiktok.com...">
+                    <p style="font-size:12px; color:#64748b; margin-top:8px;">* សូមបើកគណនី TikTok ជាសាធារណៈ (Public) មុនពេលដាក់ Boost។</p>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <div class="section-title" style="margin-bottom:12px;">២. ជ្រើសរើសកញ្ចប់ BOOST TIKTOK 🇰🇭</div>
+                <div class="grid-tiktok" id="tiktokPackageList"></div>
+            </div>
+
+            <div class="checkout-box">
+                <div class="summary">
+                    <span>កញ្ចប់៖ <strong id="ttSelectedName">មិនទាន់រើស</strong></span>
+                    <span class="total-price" id="ttSelectedPrice">$0.00</span>
+                </div>
+                <button class="order-btn" onclick="openTiktokPayment()">🚀 កម្ម៉ង់ Boost ឥឡូវនេះ</button>
+            </div>
+        </div>
+
+        <div class="support-box">
+            <p style="font-size: 13px; color: #334155;">⚠️ ជួបបញ្ហាក្នុងការដាក់ Robux ឬ Boost TikTok?</p>
+            <a href="https://t.meួស្តី%20Admin!%20ខ្ញុំមានបញ្ហាក្នុងការទិញសេវាកម្ម" target="_blank" class="support-btn">📩 ទាក់ទង Admin ក្នុង Telegram (@rnn143168)</a>
+        </div>
+    </div>
+
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <h3 style="color:#0d47a1;">ស្កេន KHQR ដើម្បីទូទាត់ប្រាក់</h3>
+            <p id="orderDetailsText" style="font-size:12.5px; color:#334155; margin-top:4px;"></p>
+            
+            <div class="khqr-card">
+                <div class="khqr-header">KHQR</div>
+                <div class="khqr-body">
+                    <div class="khqr-merchant">PET SIT</div>
+                    <div class="khqr-amount" id="modalPrice">$0.00</div>
+                    <div id="dynamicQrBox"></div>
+                </div>
+            </div>
+
+            <div style="font-size:12px; color:#475569;">ABA USD: <b>018 035 779</b> (PET SIT)</div>
+            <button class="copy-btn" onclick="copyABA()">📋 ចម្លងលេខកុង ABA (018035779)</button>
+
+            <a id="telegramLink" href="#" target="_blank" class="send-tg-btn">📩 ផ្ញើវិក្កយបត្រទៅ Telegram Admin</a>
+            <button class="close-btn" onclick="closePayment()">បិទផ្ទាំងនេះ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
