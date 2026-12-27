@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>R1K Lucky Store - Robux Send</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-area">
+            <img src="https://flaticon.com" alt="Logo" class="logo">
+            <div>
+                <h1>R1K LUCKY STORE</h1>
+                <p>គុណភាព • សុវត្ថិភាព • តម្លៃសមរម្យ</p>
+            </div>
+        </div>
+        <a href="https://t.me" target="_blank" class="support-btn">💬 ជំនួយការ</a>
+    </header>
+
+    <div class="banner">
+        <h2>សេវាកម្មដាក់ ROBUX SEND</h2>
+        <p>✔ ដាក់តាម Username មិនបាច់ Pass ✔ ស្កេនបង់ប្រាក់ភ្លាមៗ</p>
+    </div>
+
+    <main class="container">
+        <!-- ជំហានទី ១៖ ឆែកឈ្មោះ Roblox -->
+        <section class="card">
+            <h3>១. ឆែកឈ្មោះគណនី (Roblox Username)</h3>
+            <div class="search-box">
+                <input type="text" id="usernameInput" placeholder="បញ្ចូលឈ្មោះ Roblox របស់អ្នក...">
+                <button id="checkBtn" onclick="checkRobloxUser()">ឆែកឈ្មោះ</button>
+            </div>
+
+            <div id="userResult" class="user-card hidden">
+                <img id="userAvatar" src="" alt="Avatar">
+                <div class="user-info">
+                    <h4 id="displayName">Display Name</h4>
+                    <p id="userName">@username</p>
+                    <span class="badge-ok">✔ រកឃើញគណនីត្រឹមត្រូវ</span>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p>⚠️ <b>បញ្ជាក់សំខាន់៖</b> គណនីដែលជាប់ <b>Select (គណនីក្មេងក្រោម ១៣ឆ្នាំ / ជាប់កម្រិតអាយុ)</b> មិនអាចទទួល Robux Send បានទេ។ បើបញ្ជាទិញខុសលក្ខខណ្ឌ ហាងសូមមិនទទួលខុសត្រូវឡើយ!</p>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="confirmNotSelect">
+                    <span>ខ្ញុំសូមបញ្ជាក់ថា គណនីនេះ <b>មិនជាប់ Select</b> ទេ</span>
+                </label>
+            </div>
+        </section>
+
+        <!-- ជំហានទី ២៖ ជ្រើសរើសកញ្ចប់ Robux -->
+        <section class="card">
+            <h3>២. ជ្រើសរើសកញ្ចប់ Robux (Send)</h3>
+            <div class="package-grid" id="packageList">
+                <div class="pkg-item" onclick="selectPackage(this, '50 Robux (Send)', 0.50)">
+                    <span class="robux-amt">50 Robux</span>
+                    <span class="price">$0.50</span>
+                </div>
+                <div class="pkg-item" onclick="selectPackage(this, '80 Robux (Send)', 0.70)">
+                    <span class="robux-amt">80 Robux</span>
+                    <span class="price">$0.70</span>
+                </div>
+                <div class="pkg-item" onclick="selectPackage(this, '100 Robux (Send)', 0.90)">
+                    <span class="robux-amt">100 Robux</span>
+                    <span class="price">$0.90</span>
+                </div>
+                <div class="pkg-item" onclick="selectPackage(this, '150 Robux (Send)', 1.35)">
+                    <span class="robux-amt">150 Robux</span>
+                    <span class="price">$1.35</span>
+                </div>
+                <div class="pkg-item" onclick="selectPackage(this, '200 Robux (Send)', 1.80)">
+                    <span class="robux-amt">200 Robux</span>
+                    <span class="price">$1.80</span>
+                </div>
+                <div class="pkg-item" onclick="selectPackage(this, '500 Robux (Send)', 4.50)">
+                    <span class="robux-amt">500 Robux</span>
+                    <span class="price">$4.50</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ជំហានទី ៣៖ ស្កេន ABA QR និងផ្ញើវិក្កយបត្រ -->
+        <section class="card">
+            <h3>៣. ស្កេនបង់ប្រាក់តាម ABA QR</h3>
+            
+            <div class="qr-image-container">
+                <img src="aba-qr.jpg" alt="ABA KHQR PET SIT" class="aba-qr-img">
+                <a href="aba-qr.jpg" download="ABA_QR_PET_SIT.jpg" class="download-qr-btn">📥 ទាញយករូបភាព QR</a>
+            </div>
+
+            <div class="payment-info">
+                <p>ឈ្មោះគណនី៖ <b>PET SIT</b></p>
+                <p>គណនី USD៖ <b class="acc-num">018 035 779</b> 
+                   <button class="copy-btn" onclick="copyABA('018035779')">ចម្លង</button>
+                </p>
+                <p>គណនី KHR៖ <b class="acc-num">018 035 780</b> 
+                   <button class="copy-btn" onclick="copyABA('018035780')">ចម្លង</button>
+                </p>
+                <p class="total-pay">ទឹកប្រាក់ត្រូវបង់៖ <span id="selectedPrice">សូមរើសកញ្ចប់ខាងលើ</span></p>
+            </div>
+
+            <div class="upload-area">
+                <label for="receiptInput">បញ្ចូលរូបភាពវិក្កយបត្របង់ប្រាក់ (Screenshot)៖</label>
+                <input type="file" id="receiptInput" accept="image/*">
+            </div>
+
+            <button class="submit-btn" id="submitOrderBtn" onclick="submitOrder()">បញ្ជាទិញ និងផ្ញើវិក្កយបត្រ</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
